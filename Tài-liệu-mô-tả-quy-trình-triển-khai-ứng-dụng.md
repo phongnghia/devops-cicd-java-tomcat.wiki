@@ -10,7 +10,7 @@ Ngôn ngữ: Python, Java
 
 Hạ tầng: AWS CDK, EC2, S3, CodePipeline, CodeBuild
 
-## 3. Chuẩn bị môi trường
+## 2. Chuẩn bị môi trường
 ### Thiết lập môi trường
 
 Tạo virtualenv:
@@ -19,7 +19,7 @@ Tạo virtualenv:
 
 Cài đặt AWS CDK, AWS CLI, Java, JDK, Maven
 
-## Quy trình triển khai
+## 3. Quy trình triển khai
 ### Khởi tạo AWS CDK app
 
 `cdk init app --language python
@@ -154,7 +154,7 @@ _tests/buildspec.yml_
     if __name__ == "__main__":
         test_api()
 
-## Các bước triển khai ứng dụng AWS CDK lên môi trường AWS
+## 4. Các bước triển khai ứng dụng AWS CDK lên môi trường AWS
 
 ### Tạo secret cho github token trên AWS Secrets Manager
 
@@ -203,7 +203,7 @@ _Sử dụng command cdk deploy để triển khai ứng dụng_
 
 ![CDK-Deploy](https://github.com/phongnghia/packages/blob/master/cdk-deploy.png)
 
-## Các hình ảnh demo cho việc triển khai ứng dụng lên AWS
+## 5. Các hình ảnh demo cho việc triển khai ứng dụng lên AWS
 
 ### CloudFormation
 
