@@ -31,6 +31,7 @@ Cài đặt AWS CDK, AWS CLI, Java, JDK, Maven
 ### Cài đặt requirement packages
 
 `pip install -r requirement-dev.txt`
+
 `pip install -r requirement.txt`
 
 _Cài đặt các library cần thiết cho app_
