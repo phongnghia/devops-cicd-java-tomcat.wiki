@@ -73,20 +73,113 @@ _Cài đặt các library cần thiết cho app_
 
 ### Khởi tạo buildspec.yml cho việc build ứng dụng Java Tomcat và Run testcase
 
-version: 0.2
+_java_tomcat_application/buildspec.yml_
 
-phases:
-  install:
-    runtime-versions:
-      java: corretto17
-  build:
-    commands:
-      - echo "BUILD JAVA TOMCAT APPLICATION"
-      - echo Build started on `date`
-      - cd java_tomcat_application
-      - mvn clean package  # Assuming you are using Maven to build your WAR file
-artifacts:
-  files:
-    - "*.war"
-  base-directory: 'java_tomcat_application/target'
+    version: 0.2
 
+    phases:
+      install:
+        runtime-versions:
+          java: corretto17
+      build:
+        commands:
+          - echo "BUILD JAVA TOMCAT APPLICATION"
+          - echo Build started on `date`
+          - cd java_tomcat_application
+          - mvn clean package  # Assuming you are using Maven to build your WAR file
+    artifacts:
+      files:
+        - "*.war"
+      base-directory: 'java_tomcat_application/target'
+
+_tests/buildspec.yml_
+
+### Khởi tạo test_api để kiểm tra ứng dụng Java tomcat được triển khai và work
+
+    import os
+    import requests
+
+    EC2_PUBLIC_IP="localhost" #"54.255.175.204"
+
+    def test_api():
+        url = "http://%s:8080/java-tomcat-application/api/hello" % EC2_PUBLIC_IP
+        response = requests.get(url)
+        assert response.status_code == 200, f"API Test Failed: {response.status_code}"
+        print("API Test Passed!")
+
+    if __name__ == "__main__":
+        test_api()
+
+## Các bước triển khai ứng dụng AWS CDK lên môi trường AWS
+### Chạy aws configure để login
+
+`aws configure`
+
+### Chạy cdk bootstrap để chuẩn bị resource trên AWS
+
+_Thêm các biến env để thực hiện chạy cdk bootstrap_
+
+`set CDK_DEFAULT_ACCOUNT="<ACCOUNT_ID>"`
+
+`set CDK_DEFAULT_REGION="<REGION>"`
+
+`cdk bootstrap`
+
+### Chạy cdk synth để chuyển đổi code CDK thành các templates CloudFormation
+
+`cdk synth`
+
+### Để triển khai ứng dụng AWS CDK cho 3 môi trường dev, test, prod. Tạo các stage cho cả 3 môi trường
+
+    #!/usr/bin/env python3
+    import os
+
+    from aws_cdk import App
+
+    from devops_cicd_java_tomcat.devops_cicd_java_tomcat_stack import DevopsCicdJavaTomcatStack
+
+    app = App()
+    # Dev
+    DevopsCicdJavaTomcatStack(app, "DevopsCicdJavaTomcatStack-Dev", environment="dev", env={"account": os.getenv('CDK_DEFAULT_ACCOUNT'), "region": os.getenv('CDK_DEFAULT_REGION')})
+    # Test
+    DevopsCicdJavaTomcatStack(app, "DevopsCicdJavaTomcatStack-Test", environment="test", env={"account": os.getenv('CDK_DEFAULT_ACCOUNT'), "region": os.getenv('CDK_DEFAULT_REGION')})
+    # Production
+    DevopsCicdJavaTomcatStack(app, "DevopsCicdJavaTomcatStack-Prod", environment="prod", env={"account": os.getenv('CDK_DEFAULT_ACCOUNT'), "region": os.getenv('CDK_DEFAULT_REGION')})
+
+    app.synth()
+
+![CDK-Deploy](https://github.com/phongnghia/packages/blob/master/cdk-deploy.png)
+
+## Các hình ảnh demo cho việc triển khai ứng dụng lên AWS
+
+### CloudFormation
+
+![CloudFormation](https://github.com/phongnghia/packages/blob/master/cloudFormation.png)
+
+### S3 Bucket
+
+![S3-Bucket](https://github.com/phongnghia/packages/blob/master/S3-Bucket.png)
+
+### CodePipeline
+
+![CodePipeline](https://github.com/phongnghia/packages/blob/master/codePipeline.png)
+
+### CodeBuild
+
+![CodeBuild](https://github.com/phongnghia/packages/blob/master/codeBuild.png)
+
+### Stages trong pipeline
+
+![Stages](https://github.com/phongnghia/packages/blob/master/Stages.png)
+
+### Test stage để run testcase đảm bảo ứng dụng Java tomcat hoạt động tốt
+
+![TestStage](https://github.com/phongnghia/packages/blob/master/Test-stage.png)
+
+### EC2 Instance, Security group và Load balancer được khởi tạo từ CodePipeline
+
+![EC2-Instance](https://github.com/phongnghia/packages/blob/master/EC2-Instance.png)
+
+![Security-group](https://github.com/phongnghia/packages/blob/master/SG.png)
+
+![Load-balancer](https://github.com/phongnghia/packages/blob/master/LB.png)
