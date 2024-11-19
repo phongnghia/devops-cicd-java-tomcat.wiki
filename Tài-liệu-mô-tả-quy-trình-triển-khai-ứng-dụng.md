@@ -95,6 +95,49 @@ _java_tomcat_application/buildspec.yml_
 
 _tests/buildspec.yml_
 
+    version: 0.2
+
+    env:
+      variables:
+        JAVA_HOME: "/usr/lib/jvm/java-17-openjdk-amd64"
+        CATALINA_HOME: "/usr/share/tomcat9"
+        CATALINA_BASE: "/var/lib/tomcat9"
+        CATALINA_TMPDI: /tmp
+        JAVA_OPTS: "-Djava.awt.headless=true"
+
+    phases:
+      install:
+        commands:
+          - sudo apt update -y
+          - echo Installing Tomcat 9.0.86
+          - sudo apt install tomcat9 openjdk-17-jdk -y
+          - cd java_tomcat_application
+          - mvn clean package; cd ..
+          - sudo mkdir -p /var/lib/tomcat9/webapps/
+          - sudo chmod -R 755 /var/lib/tomcat9/webapps/
+          - sudo chown -R tomcat:tomcat /var/lib/tomcat9/webapps/
+          - cp java_tomcat_application/target/java-tomcat-application-1.0-SNAPSHOT.war /var/lib/tomcat9/webapps/java-tomcat-application.war
+          - cat /lib/systemd/system/tomcat9.service
+          - ls /usr/libexec/tomcat9
+          - ls /usr/lib/jvm/
+          - export PATH=$JAVA_HOME/bin:$PATH
+          - sudo -E /usr/libexec/tomcat9/tomcat-update-policy.sh
+          - nohup sudo -E /usr/libexec/tomcat9/tomcat-start.sh > tomcat.log 2>&1 &
+          - cat tomcat.log
+  
+      build:
+        commands:
+          - echo Installing dependencies
+          - curl -O https://bootstrap.pypa.io/get-pip.py
+          - python3 get-pip.py
+          - pip install requests
+          - echo Running API tests
+          - cd tests
+          - python test_api.py
+
+    artifacts:
+      files: ["**/*"]
+
 ### Khởi tạo test_api để kiểm tra ứng dụng Java tomcat được triển khai và work
 
     import os
