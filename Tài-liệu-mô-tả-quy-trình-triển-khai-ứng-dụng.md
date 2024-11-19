@@ -137,6 +137,10 @@ _Thêm các biến env để thực hiện chạy cdk bootstrap_
 
 ### Để triển khai ứng dụng AWS CDK cho 3 môi trường dev, test, prod. Tạo các stage cho cả 3 môi trường
 
+_Sử dụng command cdk deploy để triển khai ứng dụng_
+
+`cdk deploy --all`
+
     #!/usr/bin/env python3
     import os
 
