@@ -112,6 +112,11 @@ _tests/buildspec.yml_
         test_api()
 
 ## Các bước triển khai ứng dụng AWS CDK lên môi trường AWS
+
+### Tạo secret cho github token trên AWS Secrets Manager
+
+![Github-token](https://github.com/phongnghia/packages/blob/master/Add-github-token.png)
+
 ### Chạy aws configure để login
 
 `aws configure`
