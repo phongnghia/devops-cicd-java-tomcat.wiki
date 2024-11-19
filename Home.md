@@ -51,5 +51,42 @@ _Cài đặt các library cần thiết cho app_
         super().__init__(scope, id, **kwargs)`
 
 
-## khởi tạo parameters.yaml để lưu thông tin cấu hình EC2 cho 3 môi trường dev, test, prod
+### khởi tạo parameters.yaml để lưu thông tin cấu hình EC2 cho 3 môi trường dev, test, prod
+    dev:
+        instance_type: t2.micro
+        min_size: 1
+        max_size: 2
+    test:
+        instance_type: t2.micro
+        min_size: 2
+        max_size: 4
+    prod:
+        instance_type: t2.micro
+        min_size: 3
+        max_size: 6
+    default:
+        instance_type: t2.micro
+        min_size: 1
+        max_size: 2
+
+### Khởi tạo ứng dụng Java Tomcat example API
+
+### Khởi tạo buildspec.yml cho việc build ứng dụng Java Tomcat và Run testcase
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+  build:
+    commands:
+      - echo "BUILD JAVA TOMCAT APPLICATION"
+      - echo Build started on `date`
+      - cd java_tomcat_application
+      - mvn clean package  # Assuming you are using Maven to build your WAR file
+artifacts:
+  files:
+    - "*.war"
+  base-directory: 'java_tomcat_application/target'
 
