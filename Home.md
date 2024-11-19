@@ -46,25 +46,8 @@ _Cài đặt các library cần thiết cho app_
 
 ### Khởi tạo stack devops_cicd_java_tomcat/devops_cicd_java_tomcat_stack.py
 
-`from aws_cdk import (
-    SecretValue,
-    Stack,
-    aws_ec2 as ec2,
-    aws_elasticloadbalancingv2 as elbv2,
-    aws_codepipeline as codepipeline,
-    aws_codepipeline_actions as codepipeline_actions,
-    aws_elasticloadbalancingv2_targets as targets,
-    aws_codebuild as codebuild,
-    aws_iam as iam,
-)
-import yaml
-import os
-from constructs import Construct
-
-
-class DevopsCicdJavaTomcatStack(Stack):
-
-    def __init__(self, scope: Construct, id: str, environment: str = None, **kwargs) -> None:
+    class DevopsCicdJavaTomcatStack(Stack):
+        def __init__(self, scope: Construct, id: str, environment: str = None, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)`
 
 
