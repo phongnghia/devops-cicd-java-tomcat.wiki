@@ -18,3 +18,29 @@ Tạo virtualenv:
 `python -m venv .venv`
 
 Cài đặt AWS CDK, AWS CLI, Java, JDK, Maven
+
+## Quy trình triển khai
+### Khởi tạo AWS CDK app
+
+`cdk init app --language python
+
+### Chạy virtualenv
+
+`source.bat`
+
+### Cài đặt requirement packages
+
+`pip install -r requirement-dev.txt`
+`pip install -r requirement.txt`
+
+_Cài đặt các library cần thiết cho app_
+> aws-cdk.core
+> aws-cdk.aws-ec2
+> aws-cdk.aws-elasticloadbalancingv2
+> aws-cdk.aws-autoscaling
+> aws-cdk.aws-codepipeline
+> aws-cdk.aws-codepipeline-actions
+> aws-cdk.aws-codebuild
+> aws-cdk.aws-iam
+> cdk-nag
+
